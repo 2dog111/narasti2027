@@ -30,8 +30,8 @@ export interface SiteConfig {
 export const narastikrasnodarConfig: SiteConfig = {
   slug: 'narastikrasnodar',
   studioName: 'NARASTI KRASNODAR',
-  brandSubtitle: 'АВТОРСКИЙ КАБИНЕТ НАРАЩИВАНИЯ · КРАСНОДАР',
-  serviceNiche: 'наращивание ресниц и натуральных славянских волос',
+  brandSubtitle: 'ЧАСТНЫЙ КАБИНЕТ НАРАЩИВАНИЯ · КРАСНОДАР',
+  serviceNiche: 'наращивание ногтей, ресниц и славянских волос',
   cityNom: 'Краснодар',
   cityGen: 'Краснодара',
   cityPrep: 'в Краснодаре',

@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { portfolioCases } from '@/data/portfolio-cases';
 
 const filters = [
-  { id: 'all', label: 'Все работы (6)' },
+  { id: 'all', label: 'Все работы (8)' },
+  { id: 'nails', label: 'Ногти' },
   { id: 'lashes', label: 'Ресницы' },
   { id: 'hair', label: 'Волосы' },
-  { id: 'hooded', label: 'Нависшее / Азиатское веко' },
+  { id: 'hooded', label: 'Нависшее веко' },
   { id: 'fine_hair', label: 'Тонкие волосы' },
   { id: 'combo', label: 'В 4 руки' },
 ];

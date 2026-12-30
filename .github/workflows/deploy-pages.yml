@@ -29,8 +29,8 @@ jobs:
         run: npm ci
       - name: Build Astro static site
         env:
-          SITE_URL: https://2dog111.github.io
-          BASE_PATH: /narasti2027
+          SITE_URL: https://narastikrasnodar.ru
+          BASE_PATH: /
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -7,9 +7,9 @@ const lashOptions = [
 ];
 
 const hairOptions = [
+  { id: 'nails', label: 'Наращивание ногтей на верхние формы (гель)', mins: 100, savedMins: 100, priceLabel: 'от 2 800 ₽' },
   { id: 'diag', label: 'Бесплатная диагностика и подбор славянского среза', mins: 20, savedMins: 20, priceLabel: '0 ₽' },
   { id: 'biotapes', label: 'Королевские / ультратонкие биоленты', mins: 60, savedMins: 60, priceLabel: 'от 10 000 ₽' },
-  { id: 'removal', label: 'Снятие / подготовка волос и уходовый ритуал', mins: 60, savedMins: 60, priceLabel: 'от 3 500 ₽' },
   { id: 'capsules', label: 'Итальянские микрокапсулы (параллельный старт)', mins: 180, savedMins: 120, priceLabel: 'от 12 000 ₽' },
 ];
 

@@ -12,14 +12,14 @@ const jsonLd = {
     {
       '@type': 'BeautySalon',
       '@id': `${site.domain}/#organization`,
-      name: `${site.studioName} — Авторский кабинет наращивания ресниц и волос`,
+      name: `${site.studioName} — Частный кабинет наращивания ногтей, ресниц и волос`,
       url: site.domain,
       telephone: site.phone,
       priceRange: '₽₽₽',
       currenciesAccepted: 'RUB',
       paymentAccepted: 'Cash, Credit Card, SBP',
       image: `${site.domain}/assets/hero-desktop.jpg`,
-      description: `Авторское наращивание ресниц (включая LED) и ювелирное наращивание натуральных славянских волос Double Drawn ${site.cityPrep}. Формат «в 4 руки», 3-ступенчатая стерилизация по СанПиН.`,
+      description: `Наращивание ногтей на верхние формы, архитектурное наращивание ресниц (включая LED) и славянских волос Double Drawn ${site.cityPrep}. Прозрачный прайс, СанПиН, онлайн-запись 24/7.`,
       address: {
         '@type': 'PostalAddress',
         streetAddress: site.streetAddress,
@@ -39,18 +39,18 @@ const jsonLd = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'Сколько держится наращивание ресниц и действует ли гарантия?',
+          name: 'Сколько держатся наращённые ногти и ресницы?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Наращивание ресниц держится в среднем 4–5 недель; обновление рекомендуется каждые 3–4 недели. На каждую работу в ${site.studioName} действует 7-дневная гарантия.`,
+            text: 'Ногти на жёстком геле и верхних формах носятся 3–4 недели без отслоек, ресницы — 4–5 недель. На обе услуги действует 7-дневная гарантия.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Сколько граммов славянских волос требуется для наращивания?',
+          name: 'Сколько граммов славянских волос нужно и из чего складывается цена?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Для загущения на текущую длину обычно требуется 80–100 г, для длины с естественным объёмом — 110–160 г, для полной трансформации — 160–230 г.',
+            text: 'Цена разделена на две части: донорский срез (80–100 г для объёма, 110–160 г для длины — служит 1,5–3 года) и фиксированная работа мастера от 10 000 ₽.',
           },
         },
         {
@@ -58,7 +58,7 @@ const jsonLd = {
           name: 'Как стерилизуются инструменты?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Все металлические пинцеты и щипцы проходят обязательную трёхступенчатую обработку по СанПиН: дезинфекцию, ПСО и стерилизацию в сухожаре ГП-10 при 180–200°C в крафт-пакетах с индикаторами 4 класса.',
+            text: 'Дезинфекция, УЗ-мойка и сухожар ГП-10 при 180–200°C. Крафт-пакет с индикатором 4 класса вскрывается при вас.',
           },
         },
       ],
@@ -68,8 +68,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`${site.studioName} — Наращивание ресниц и славянских волос ${site.cityPrep}`}
-  description={`Авторский кабинет наращивания ресниц (включая LED) и славянских волос Double Drawn ${site.cityPrep}. Формат в 4 руки, СанПиН, онлайн-запись 24/7.`}
+  title={`${site.studioName} — Наращивание ногтей, ресниц и волос ${site.cityPrep}`}
+  description={`Частный кабинет наращивания ${site.cityPrep}: тонкие ногти на верхние формы от 2 800 ₽, ресницы и LED от 3 200 ₽, славянские волосы Double Drawn. СанПиН, гарантия 7 дней.`}
   canonicalPath="/"
   jsonLd={jsonLd}
 >
@@ -77,10 +77,10 @@ const jsonLd = {
   <section class="hero-section">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="overline">АВТОРСКИЙ КАБИНЕТ НАРАЩИВАНИЯ РЕСНИЦ И ВОЛОС {site.cityPrep.toUpperCase()}</p>
-        <h1>Красота, о которой не догадываются. Её просто чувствуют.</h1>
+        <p class="overline">ЧАСТНЫЙ КАБИНЕТ НАРАЩИВАНИЯ · {site.cityNom.toUpperCase()}</p>
+        <h1>Наращивание ногтей, ресниц и волос {site.cityPrep} — без конвейера и скрытых доплат.</h1>
         <p class="lead">
-          Архитектурное наращивание ресниц по индивидуальной 5-зонной карте взгляда и ювелирное наращивание натуральных славянских волос Double Drawn {site.cityPrep}. Невесомые крепления, стерильность по стандарту СанПиН и возможность совместить оба преображения в 4 руки в тихом приватном кабинете.
+          Делаем тонкие ногти на верхние формы за 1,5 часа, ресницы по 5-зонной карте (включая LED) и наращивание славянских волос Double Drawn с раздельной сметой на срез и работу. Тихий кабинет в центре, стерилизация в сухожаре ГП-10 и гарантия 7 дней.
         </p>
         <div class="btn-group" style="margin-top: 24px;">
           <button
@@ -91,22 +91,22 @@ const jsonLd = {
             Записаться онлайн за 30 секунд
           </button>
           <a href="#calculators" class="btn btn-secondary">
-            Бесплатная диагностика и подбор волос
+            Рассчитать стоимость и схему
           </a>
         </div>
 
         <ul class="hero-proofs">
           <li>★ {site.ratingScore} на Яндекс Картах и 2ГИС</li>
-          <li>Банк славянских срезов в наличии — подбор и наращивание в один день</li>
-          <li>3-ступенчатая стерилизация по СанПиН в сухожаре ГП-10</li>
-          <li>Гарантия 7 дней на ресницы и на весь первый цикл носки волос</li>
+          <li>Открытый прайс: цена фиксируется до начала работы</li>
+          <li>Сухожар ГП-10: крафт-пакет вскрываем при вас</li>
+          <li>Гарантия 7 дней на ногти и ресницы</li>
         </ul>
       </div>
 
       <div class="hero-media">
         <img
           src={withBase('/assets/hero-desktop.jpg')}
-          alt={`Портрет девушки с архитектурным наращиванием ресниц в оттенке эспрессо и длинными натуральными славянскими волосами в ${site.studioName}`}
+          alt={`Естественное наращивание ресниц и славянских волос в ${site.studioName}`}
           width="1600"
           height="900"
           fetchpriority="high"
@@ -118,36 +118,39 @@ const jsonLd = {
   <!-- 3 CORE DISCIPLINES -->
   <section class="section section-stone">
     <div class="container">
-      <p class="overline">ТРИ НАПРАВЛЕНИЯ {site.studioName}</p>
-      <h2>Тихая эстетика без компромиссов для здоровья волос и ресниц</h2>
+      <p class="overline">ТРИ НАПРАВЛЕНИЯ · ТОЧНАЯ МЕХАНИКА И ЦИФРЫ</p>
+      <h2>Три услуги, в которых важна техника, а не поток</h2>
       <div class="grid-3" style="margin-top: 28px;">
-        <article class="card">
-          <img src={withBase('/assets/macro-lashes.jpg')} alt="Макросъёмка ультратонкого матового наращивания ресниц 0,05 мм" width="600" height="800" loading="lazy" style="border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px;" />
-          <p class="overline">01 · АРХИТЕКТУРА ВЗГЛЯДА</p>
-          <h3>Наращивание ресниц и LED</h3>
-          <p>От невесомой «тихой классики» Old Money и горького шоколада до мокрого эффекта, лучей Кайли и LED-полимеризации. Волокно 0,05–0,07 мм, носка 4–5 недель.</p>
-          <p class="tabular" style="font-weight: 600;">90–130 мин · от 3 200 ₽</p>
-          <a href={withBase('/narashchivanie-resnits/')} class="btn btn-secondary">Открыть меню и прайс →</a>
-        </article>
-
-        <article class="card">
-          <img src={withBase('/assets/slavic-hair.jpg')} alt="Три неокрашенных славянских среза волос Double Drawn на плите травертина" width="900" height="600" loading="lazy" style="border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px;" />
-          <p class="overline">02 · ЮВЕЛИРНАЯ ДЛИНА И ОБЪЁМ</p>
-          <h3>Славянские волосы Double Drawn</h3>
-          <p>Итальянские микро- и нанокапсулы, королевские биоленты за 45 минут, голливудские ручные трессы и гибридное зонирование для тонких волос.</p>
-          <p class="tabular" style="font-weight: 600;">45–240 мин · работа от 10 000 ₽</p>
-          <a href={withBase('/narashchivanie-volos/')} class="btn btn-secondary">Рассчитать вес и метод →</a>
+        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <p class="overline">01 · НОГТИ (40% СПРОСА)</p>
+            <h3>Наращивание ногтей и верхние формы</h3>
+            <p>Жёсткий гель и верхние формы: тонкий торец 0,9 мм, чистая изнанка, поднятие клюющих ногтей. Носка 3–4 недели без отслоек и сколов.</p>
+            <p class="tabular" style="font-weight: 600;">90–110 мин · от 2 800 ₽</p>
+          </div>
+          <a href={withBase('/narashchivanie-nogtey/')} class="btn btn-secondary">Прайс и техники ногтей →</a>
         </article>
 
         <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <img src={withBase('/assets/park-krasnodar.jpg')} alt="Парк Краснодар — атмосфера города" width="1200" height="675" loading="lazy" style="border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px;" />
-            <p class="overline">03 · СИНЕРГИЯ ВРЕМЕНИ</p>
-            <h3>Комбо «Образ в 4 руки»</h3>
-            <p>Два профильных мастера работают синхронно в эргономичном кресле-реклайнере: ресницы одновременно с подбором среза или установкой биолент. Экономия до 2,5 часов без доплаты.</p>
-            <p class="tabular" style="font-weight: 600;">Экономия до 2,5 ч · 0 ₽ доплаты</p>
+            <img src={withBase('/assets/macro-lashes.jpg')} alt="Макросъёмка наращивания ресниц 0,05 мм" width="600" height="800" loading="lazy" style="border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px;" />
+            <p class="overline">02 · РЕСНИЦЫ И LED</p>
+            <h3>Наращивание ресниц и LED-полимеризация</h3>
+            <p>Классика 1D, 2D, мокрый эффект и лучи Кайли на матовом волокне 0,05–0,07 мм. С LED-лампой — без испарений и контакт с водой через 2 часа.</p>
+            <p class="tabular" style="font-weight: 600;">90–130 мин · от 3 200 ₽ (LED +700 ₽)</p>
           </div>
-          <a href={withBase('/kombo-4-ruki/')} class="btn btn-secondary">Собрать комбо-визит →</a>
+          <a href={withBase('/narashchivanie-resnits/')} class="btn btn-secondary">Меню ресниц и прайс →</a>
+        </article>
+
+        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <img src={withBase('/assets/slavic-hair.jpg')} alt="Славянские срезы волос Double Drawn на травертине" width="900" height="600" loading="lazy" style="border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 16px;" />
+            <p class="overline">03 · ВОЛОСЫ DOUBLE DRAWN</p>
+            <h3>Славянские волосы: капсулы и биоленты</h3>
+            <p>Микрокапсулы 0,35 г, биоленты за 45 минут и голливудские трессы. Срез и работа считаются отдельно: срез служит 1,5–3 года (4–6 коррекций).</p>
+            <p class="tabular" style="font-weight: 600;">45–240 мин · работа от 10 000 ₽</p>
+          </div>
+          <a href={withBase('/narashchivanie-volos/')} class="btn btn-secondary">Срезы, методы и прайс →</a>
         </article>
       </div>
     </div>
@@ -156,24 +159,24 @@ const jsonLd = {
   <!-- DARK CHAPTER -->
   <section class="section section-dark">
     <div class="container">
-      <p class="overline">АНАТОМИЯ НЕВЕСОМОСТИ</p>
-      <h2>Четыре принципа незаметного преображения</h2>
+      <p class="overline">КАК ЭТО УСТРОЕНО НА ПРАКТИКЕ</p>
+      <h2>Четыре правила, за которые к нам возвращаются</h2>
       <div class="grid-4" style="margin-top: 28px;">
         <div class="card">
-          <p class="overline">01 / 04 · ОТСТУП</p>
-          <p>Ресница крепится строго в 0,5 мм от линии века без склеек и контакта с кожей. Вы не чувствуете материал ни при моргании, ни во сне.</p>
+          <p class="overline">01 · ГЕОМЕТРИЯ</p>
+          <p>Отступ ресницы ровно 0,5 мм от века, торец ногтя 0,9 мм, нанокапсула 0,35 г. Ничего не колет, не тянет и не цепляется.</p>
         </div>
         <div class="card">
-          <p class="overline">02 / 04 · ВЕС</p>
-          <p>Матовое волокно 0,05 мм и нанокапсулы 0,35 г распределяют нагрузку так, что родные фолликулы обновляются без истончения.</p>
+          <p class="overline">02 · ЧЕСТНАЯ СМЕТА</p>
+          <p>До начала работы называем итоговую сумму. В волосах срез и работа мастера разделены — вы понимаете, за что платите.</p>
         </div>
         <div class="card">
-          <p class="overline">03 / 04 · ОТТЕНОК</p>
-          <p>Смешиваем 2–3 близких природных оттенка славянских волос — полотно повторяет глубину корней и мягкие блики у лица.</p>
+          <p class="overline">03 · БЕЗ ПЕРЕГРУЗА</p>
+          <p>Если родные ресницы, ногти или корни волос ослаблены — прямо скажем об этом и облегчим схему, а не продадим лишний объём.</p>
         </div>
         <div class="card">
-          <p class="overline">04 / 04 · САНПИН</p>
-          <p>Индивидуальный крафт-пакет после сухожара ГП-10 вскрывается прямо на ваших глазах. Клиническая чистота в каждом визите.</p>
+          <p class="overline">04 · САНПИН ГП-10</p>
+          <p>Дезинфекция, УЗ-мойка и сухожар 180°C. Крафт-пакет с индикатором вскрывается при вас перед каждой процедурой.</p>
         </div>
       </div>
     </div>
@@ -181,24 +184,24 @@ const jsonLd = {
 
   <!-- INTERACTIVE TOOLS -->
   <section id="calculators" class="section">
-    <div class="container" style="display: flex; flex-direction: column; gap: 56px;">
+    <div class="container" style="display: flex; flex-direction: column; gap: 52px;">
       <div>
-        <p class="overline">ИНТЕРАКТИВНЫЙ ПОДБОР · 45 СЕКУНД</p>
-        <h2>Конструктор 5-зонной карты взгляда</h2>
-        <p class="lead" style="margin-bottom: 24px;">Узнайте вашу идеальную миллиметровую карту ресниц ещё до визита — расчёт работает локально в браузере.</p>
+        <p class="overline">БЫСТРЫЙ РАСЧЁТ · 45 СЕКУНД</p>
+        <h2>Конструктор 5-зонной карты ресниц</h2>
+        <p class="lead" style="margin-bottom: 24px;">Расчёт идёт прямо в браузере без регистрации — результат автоматически подставляется в заявку.</p>
         <LashMapper5Zone client:visible tgHandle={site.tgHandle} />
       </div>
 
       <div>
-        <p class="overline">ЧЕСТНАЯ СМЕТА БЕЗ СЮРПРИЗОВ</p>
-        <h2>Калькулятор наращивания волос и подбор оттенка</h2>
-        <p class="lead" style="margin-bottom: 24px;">Рассчитайте ориентировочный вес, количество прядей, метод крепления и раздельный бюджет на срез и работу мастера.</p>
+        <p class="overline">РАЗДЕЛЬНАЯ СМЕТА НА ВОЛОСЫ</p>
+        <h2>Калькулятор прядей, граммовки и бюджета</h2>
+        <p class="lead" style="margin-bottom: 24px;">Укажите текущую длину, густоту и цель — получите диапазон прядей, веса и цены среза отдельно от работы мастера.</p>
         <HairPrecisionCalc client:visible tgHandle={site.tgHandle} cityPrep={site.cityPrep} />
       </div>
 
       <div>
-        <p class="overline">СИНХРОННЫЙ ВИЗИТ</p>
-        <h2>Конструктор «Образ в 4 руки»</h2>
+        <p class="overline">ЭКОНОМИЯ ВРЕМЕНИ · 0 ₽ ДОПЛАТЫ</p>
+        <h2>Конструктор «Образ в 4 руки» (ногти + ресницы или волосы)</h2>
         <Combo4HandsBuilder client:visible />
       </div>
     </div>
@@ -207,10 +210,10 @@ const jsonLd = {
   <!-- PORTFOLIO -->
   <section class="section section-stone">
     <div class="container">
-      <p class="overline">РЕАЛЬНЫЕ ПРЕОБРАЖЕНИЯ</p>
-      <h2>Честное портфолио без ретуши с точными параметрами</h2>
+      <p class="overline">ПОРТФОЛИО БЕЗ РЕТУШИ</p>
+      <h2>Реальные кейсы с параметрами и сроком носки</h2>
       <p class="lead" style="margin-bottom: 24px;">
-        Все работы опубликованы с письменного согласия гостей, без сглаживания кожи и подрисовки густоты. Индивидуальный результат зависит от исходной анатомии и плотности.
+        Показываем исходный запрос, точную схему и реальное время работы — без фильтров и подрисовки.
       </p>
       <PortfolioFilter client:visible />
     </div>
@@ -222,10 +225,10 @@ const jsonLd = {
       <div class="card" style="background: var(--bg-stone); border: none;">
         <div class="grid-2" style="align-items: center;">
           <div>
-            <p class="overline">ГИД ПО КРАСИВОЙ ЖИЗНИ · КРАСНОДАР 2026–2027</p>
+            <p class="overline">ГИД ПО ГОРОДУ · КРАСНОДАР 2026–2027</p>
             <h2>События Краснодара и 3 заметки о парке «Краснодар»</h2>
             <p class="lead">
-              Раз в месяц мы обновляем наш позитивный городской гид: только те события, новые рестораны, концерты при свечах и локации Парка Облаков, о которых приятно читать весь год.
+              Раз в месяц обновляем позитивный гид по городу: только события, новые рестораны, концерты при свечах и локации Парка Облаков, которые не устаревают за неделю.
             </p>
             <div class="btn-group" style="margin-top: 20px;">
               <a href={withBase('/sobytiya-krasnodar/')} class="btn btn-primary">Читать гид по Краснодару</a>
@@ -234,7 +237,7 @@ const jsonLd = {
           </div>
           <img
             src={withBase('/assets/park-krasnodar.jpg')}
-            alt="Парк Краснодар (парк Галицкого) в солнечном весеннем свете"
+            alt="Парк Краснодар в солнечном весеннем свете"
             width="1200"
             height="675"
             loading="lazy"
@@ -248,23 +251,19 @@ const jsonLd = {
   <!-- FAQ -->
   <section class="section section-stone">
     <div class="container" style="max-width: 900px;">
-      <p class="overline">ЧАСТЫЕ ВОПРОСЫ</p>
-      <h2>Ответы до записи</h2>
+      <p class="overline">КОРОТКО О ГЛАВНОМ</p>
+      <h2>Частые вопросы до записи</h2>
       <details class="faq-item" open>
-        <summary>Испортит ли наращивание мои собственные ресницы или волосы?</summary>
-        <div class="faq-body">Нет — при точном расчёте веса и своевременной коррекции. Мы подбираем нагрузку под вашу плотность и всегда честно предупреждаем, если схему нужно облегчить.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Сколько держится наращивание ресниц и как работает 7-дневная гарантия?</summary>
-        <div class="faq-body">Средний срок носки — 4–5 недель; обновление рекомендуется каждые 3–4 недели. Если в течение первых 7 дней вы заметите преждевременное осыпание, мы выполним бесплатную коррекцию.</div>
+        <summary>Сколько держатся ногти и ресницы, как работает гарантия?</summary>
+        <div class="faq-body">Ногти на жёстком геле носятся 3–4 недели, ресницы — 4–5 недель. Если в первые 7 дней появится скол или преждевременное осыпание, поправим бесплатно.</div>
       </details>
       <details class="faq-item">
         <summary>Можно ли подобрать и нарастить славянские волосы за один день {site.cityPrep}?</summary>
-        <div class="faq-body">Да. В кабинете поддерживается живой банк натуральных славянских и детских срезов. Сообщите при записи, что планируете установку в день диагностики — зарезервируем время сразу на оба этапа.</div>
+        <div class="faq-body">Да. В кабинете есть банк натуральных срезов в наличии. Предупредите при записи — зарезервируем время сразу на подбор и установку.</div>
       </details>
       <details class="faq-item">
         <summary>Нужна ли предоплата при записи?</summary>
-        <div class="faq-body">На стандартное наращивание ресниц и бесплатную 20-минутную консультацию предоплата не требуется. Для первичных визитов на наращивание волос от 3 часов действует возвратный депозит, который засчитывается в стоимость процедуры.</div>
+        <div class="faq-body">На ногти, ресницы и 20-минутную консультацию по волосам предоплата не нужна. Возвратный депозит нужен только на длительную установку волос от 3 часов.</div>
       </details>
     </div>
   </section>

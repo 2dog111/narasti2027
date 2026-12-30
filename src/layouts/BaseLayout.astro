@@ -24,12 +24,12 @@ const canonicalUrl = `${site.domain}${canonicalPath}`;
 const ogImage = `${site.domain}${withBase('/assets/hero-desktop.jpg')}`;
 
 const navItems = [
+  { label: 'Ногти', href: '/narashchivanie-nogtey/' },
   { label: 'Ресницы', href: '/narashchivanie-resnits/' },
   { label: 'Волосы', href: '/narashchivanie-volos/' },
   { label: 'В 4 руки', href: '/kombo-4-ruki/' },
   { label: 'Калькулятор', href: '/#calculators' },
   { label: 'События Краснодара', href: '/sobytiya-krasnodar/' },
-  { label: 'Безопасность', href: '/bezopasnost-i-ukhod/' },
   { label: 'Контакты', href: '/contacts/' },
 ];
 ---
@@ -117,12 +117,14 @@ const navItems = [
           </div>
 
           <div>
-            <p class="overline">Наращивание ресниц</p>
+            <p class="overline">Ногти и ресницы</p>
             <ul class="footer-list">
-              <li><a href={withBase('/narashchivanie-resnits/')}>Все ритуалы и прайс</a></li>
+              <li><a href={withBase('/narashchivanie-nogtey/')}>Наращивание ногтей и прайс</a></li>
+              <li><a href={withBase('/narashchivanie-nogtey/gel-verkhnie-formy/')}>Гель и верхние формы</a></li>
+              <li><a href={withBase('/narashchivanie-nogtey/ukreplenie/')}>Укрепление и коррекция</a></li>
+              <li><a href={withBase('/narashchivanie-resnits/')}>Наращивание ресниц</a></li>
               <li><a href={withBase('/narashchivanie-resnits/led/')}>LED-наращивание</a></li>
-              <li><a href={withBase('/narashchivanie-resnits/effekty/')}>Эффекты и лучи Кайли</a></li>
-              <li><a href={withBase('/kombo-4-ruki/')}>Комбо «Образ в 4 руки»</a></li>
+              <li><a href={withBase('/kombo-4-ruki/')}>Комбо «В 4 руки»</a></li>
             </ul>
           </div>
 
