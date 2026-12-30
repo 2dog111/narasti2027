@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { seoPages, type SeoPageEntry } from '@/data/seo-pages';
+import { site, withBase, tgUrl } from '@/data/site';
+
+export function getStaticPaths() {
+  return seoPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: SeoPageEntry };
+const canonicalPath = `/${page.slug}/`;
+---
+
+<BaseLayout title={page.title} description={page.description} canonicalPath={canonicalPath}>
+  <section class="section">
+    <div class="container" style="max-width: 920px;">
+      <nav aria-label="Хлебные крошки" style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 18px;">
+        <a href={withBase('/')}>Главная</a> → <span>{page.h1}</span>
+      </nav>
+      <p class="overline">{page.overline}</p>
+      <h1>{page.h1}</h1>
+      <p class="lead">{page.lead}</p>
+
+      {page.priceNote && (
+        <div class="card" style="margin-top: 24px; background: var(--bg-stone); border: none;">
+          <strong class="tabular">{page.priceNote}</strong>
+        </div>
+      )}
+
+      <div class="btn-group" style="margin-top: 24px;">
+        <button
+          type="button"
+          class="btn btn-primary"
+          onclick={`window.dispatchEvent(new CustomEvent('open-booking', { detail: { note: '${page.h1.replace(/'/g, '')}' } }))`}
+        >
+          Записаться онлайн
+        </button>
+        <a href={tgUrl(`Здравствуйте! Интересует: ${page.h1}`)} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Написать в Telegram
+        </a>
+        {page.slug === 'contacts' && (
+          <>
+            <a href={site.yandexMapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Яндекс Карты</a>
+            <a href={site.twogisUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">2ГИС</a>
+          </>
+        )}
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 28px; margin-top: 40px;">
+        {page.sections.map((s) => (
+          <article class="card">
+            <h2 style="font-size: 1.75rem;">{s.heading}</h2>
+            <p style="margin: 0; color: var(--ink-secondary);">{s.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

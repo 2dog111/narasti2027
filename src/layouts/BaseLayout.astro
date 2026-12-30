@@ -1,0 +1,336 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import { site, withBase, tgUrl } from '@/data/site';
+import BookingAndModals from '@/components/ui/BookingAndModals';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = `${site.domain}${canonicalPath}`;
+const ogImage = `${site.domain}${withBase('/assets/hero-desktop.jpg')}`;
+
+const navItems = [
+  { label: 'Ресницы', href: '/narashchivanie-resnits/' },
+  { label: 'Волосы', href: '/narashchivanie-volos/' },
+  { label: 'В 4 руки', href: '/kombo-4-ruki/' },
+  { label: 'Калькулятор', href: '/#calculators' },
+  { label: 'События Краснодара', href: '/sobytiya-krasnodar/' },
+  { label: 'Безопасность', href: '/bezopasnost-i-ukhod/' },
+  { label: 'Контакты', href: '/contacts/' },
+];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <span>{site.cityNom} · {site.district} · {site.streetAddress} · {site.workingHours}</span>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Открыта запись для новых гостей · Бесплатный очный подбор славянского среза
+        </span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={withBase('/')} class="brand-link">
+          <span class="brand-title">{site.studioName}</span>
+          <span class="brand-sub">{site.brandSubtitle}</span>
+        </a>
+
+        <nav aria-label="Основная навигация" class="desktop-nav">
+          {navItems.map((item) => (
+            <a href={withBase(item.href)} class="nav-link">{item.label}</a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <a href={site.phoneHref} class="phone-link tabular">{site.phone}</a>
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="window.dispatchEvent(new CustomEvent('open-booking', { detail: { note: '' } }))"
+          >
+            Записаться онлайн
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer section-dark">
+      <div class="container">
+        <div class="grid-4" style="padding-block: 48px; border-bottom: 1px solid var(--border-on-dark);">
+          <div>
+            <p class="font-display" style="font-size: 1.5rem; margin: 0 0 8px;">{site.studioName}</p>
+            <p style="font-size: 0.9rem; margin: 0 0 12px;">
+              {site.cityNom}, {site.district}, {site.streetAddress}.<br />
+              {site.workingHours}
+            </p>
+            <p style="font-size: 0.9rem; margin: 0;">
+              <a href={site.phoneHref}>{site.phone}</a> ·{' '}
+              <a href={tgUrl()} target="_blank" rel="noopener noreferrer">Telegram</a>
+            </p>
+          </div>
+
+          <div>
+            <p class="overline">Наращивание ресниц</p>
+            <ul class="footer-list">
+              <li><a href={withBase('/narashchivanie-resnits/')}>Все ритуалы и прайс</a></li>
+              <li><a href={withBase('/narashchivanie-resnits/led/')}>LED-наращивание</a></li>
+              <li><a href={withBase('/narashchivanie-resnits/effekty/')}>Эффекты и лучи Кайли</a></li>
+              <li><a href={withBase('/kombo-4-ruki/')}>Комбо «Образ в 4 руки»</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="overline">Наращивание волос</p>
+            <ul class="footer-list">
+              <li><a href={withBase('/narashchivanie-volos/')}>Славянские срезы и прайс</a></li>
+              <li><a href={withBase('/narashchivanie-volos/mikrokapsuly/')}>Микро- и нанокапсулы</a></li>
+              <li><a href={withBase('/narashchivanie-volos/biolenty/')}>Королевские биоленты</a></li>
+              <li><a href={withBase('/narashchivanie-volos/gollivudskoe/')}>Голливудские трессы</a></li>
+              <li><a href={withBase('/narashchivanie-volos/tonkie-volosy/')}>Для тонких волос</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="overline">Ателье и город</p>
+            <ul class="footer-list">
+              <li><a href={withBase('/sobytiya-krasnodar/')}>События Краснодара 2026–2027</a></li>
+              <li><a href={withBase('/masters/')}>Мастера</a></li>
+              <li><a href={withBase('/svadebnyy-konserzh/')}>Свадебный консьерж</a></li>
+              <li><a href={withBase('/sertifikaty/')}>Подарочные сертификаты</a></li>
+              <li><a href={withBase('/bezopasnost-i-ukhod/')}>СанПиН и уход</a></li>
+              <li><a href={withBase('/contacts/')}>Адрес и маршрут</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <span>© 2026–2027 {site.studioName} · {site.cityNom} · {site.legalEntity}</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+            <a href={withBase('/privacy-policy/')}>Политика конфиденциальности (152-ФЗ)</a>
+            <a href={withBase('/soglasie-na-obrabotku-pd/')}>Отдельное согласие на обработку ПДн</a>
+            <a href={withBase('/sitemap-index.xml')}>Карта сайта</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="mobile-bottom-bar" aria-label="Быстрые действия">
+      <button
+        type="button"
+        class="btn btn-primary"
+        style="flex: 1; min-height: 44px; padding: 8px 12px; font-size: 0.88rem;"
+        onclick="window.dispatchEvent(new CustomEvent('open-booking', { detail: { note: '' } }))"
+      >
+        Записаться
+      </button>
+      <a
+        href={tgUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary"
+        style="flex: 1; min-height: 44px; padding: 8px 10px; font-size: 0.88rem;"
+      >
+        Telegram
+      </a>
+      <a
+        href={withBase('/contacts/')}
+        class="btn btn-secondary"
+        style="flex: 1; min-height: 44px; padding: 8px 10px; font-size: 0.88rem;"
+      >
+        Маршрут
+      </a>
+    </nav>
+
+    <BookingAndModals
+      client:idle
+      studioName={site.studioName}
+      legalEntity={site.legalEntity}
+      workingHours={site.workingHours}
+      tgHandle={site.tgHandle}
+      waNumber={site.waNumber}
+      privacyHref={withBase('/privacy-policy/')}
+      consentHref={withBase('/soglasie-na-obrabotku-pd/')}
+    />
+  </body>
+</html>
+
+<style>
+  .utility-bar {
+    background: var(--bg-stone);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.8rem;
+    padding-block: 7px;
+  }
+  .utility-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--ink-secondary);
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky-nav);
+    background: rgba(248, 245, 240, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .header-inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .brand-sub {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 2px;
+    color: var(--ink-primary);
+  }
+  .nav-link:hover {
+    color: var(--accent-bronze);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .phone-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .footer-list a {
+    text-decoration: none;
+    color: var(--ink-on-dark-muted);
+  }
+  .footer-list a:hover {
+    color: var(--ink-on-dark);
+  }
+  .footer-legal {
+    padding-block: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--ink-on-dark-muted);
+  }
+  .mobile-bottom-bar {
+    display: none;
+  }
+  @media (max-width: 1120px) {
+    .desktop-nav, .phone-link {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .utility-bar {
+      display: none;
+    }
+    .header-actions .btn {
+      padding: 10px 16px;
+      font-size: 0.85rem;
+    }
+    .mobile-bottom-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: var(--z-mobile-bar);
+      background: rgba(248, 245, 240, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+  }
+</style>

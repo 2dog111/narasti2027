@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, withBase } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Страница не найдена | ${site.studioName}`}
+  description="Возможно, ссылка устарела. Вернитесь на главную, подберите 5-зонную карту взгляда или рассчитайте объём славянских волос."
+  canonicalPath="/404/"
+>
+  <section class="section">
+    <div class="container" style="max-width: 760px; text-align: center;">
+      <p class="overline">404 · СТРАНИЦА НЕ НАЙДЕНА</p>
+      <h1>Эта страница не найдена — но ваш идеальный образ на расстоянии одного клика.</h1>
+      <p class="lead" style="margin-inline: auto;">
+        Возможно, ссылка устарела или была введена с опечаткой. Вернитесь на главную, подберите 5-зонную карту взгляда или рассчитайте объём славянских волос.
+      </p>
+      <div class="btn-group" style="justify-content: center; margin-top: 28px;">
+        <a href={withBase('/')} class="btn btn-primary">На главную</a>
+        <a href={withBase('/#calculators')} class="btn btn-secondary">Подобрать ресницы и волосы</a>
+        <a href={withBase('/sobytiya-krasnodar/')} class="btn btn-secondary">События Краснодара</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
