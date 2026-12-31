@@ -2,20 +2,32 @@
 import '@/styles/test-design.css';
 import { site, withBase } from '@/data/site';
 import TestStorefrontApp from '@/components/test/TestStorefrontApp';
+import TestReviewsAndLightbox from '@/components/test/TestReviewsAndLightbox';
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BeautySalon',
-  name: `${site.studioName} — Тестовая версия витрины`,
-  url: `${site.domain}/test/`,
-  telephone: site.phone,
-  priceRange: '₽₽₽',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.streetAddress,
-    addressLocality: site.cityNom,
-    addressCountry: 'RU',
-  },
+  '@graph': [
+    {
+      '@type': 'BeautySalon',
+      name: `${site.studioName} — Тестовая версия витрины`,
+      url: `${site.domain}/test/`,
+      telephone: site.phone,
+      priceRange: '₽₽₽',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.streetAddress,
+        addressLocality: site.cityNom,
+        addressCountry: 'RU',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: site.studioName, item: site.domain },
+        { '@type': 'ListItem', position: 2, name: 'Тестовый дизайн', item: `${site.domain}/test/` },
+      ],
+    },
+  ],
 };
 ---
 
@@ -53,9 +65,9 @@ const jsonLd = {
         <nav class="t-nav" aria-label="Основная навигация">
           <a href="#catalog" aria-current="page">Услуги</a>
           <a href="#craft">Технология</a>
+          <a href="#reviews">Кейсы и отзывы</a>
           <a href="#specs">Смета и СанПиН</a>
           <a href={withBase('/sobytiya-krasnodar/')}>События Краснодара</a>
-          <a href={withBase('/')}>Основная версия</a>
         </nav>
 
         <button
@@ -103,14 +115,14 @@ const jsonLd = {
         </div>
       </section>
 
-      <!-- FOCUSED-SKU CATALOG WITH EXPOSED VARIANT TILES -->
+      <!-- FOCUSED-SKU CATALOG WITH 3-THUMB SWITCHER, WISHLIST & EXPOSED VARIANT TILES -->
       <section id="catalog" class="t-section t-section-elevated">
         <div class="t-container">
           <div class="t-section-head">
             <h2>Четыре ключевых направления</h2>
             <p class="t-section-sub">
-              Выберите длину, объём или формат — цена и стоимость недели носки пересчитываются сразу, без скрытых
-              доплат на месте.
+              Переключайте ракурсы и параметры прямо в карточке — цена и стоимость недели носки обновляются сразу, без
+              скрытых доплат на месте.
             </p>
           </div>
 
@@ -120,10 +132,12 @@ const jsonLd = {
             workingHours={site.workingHours}
             tgHandle={site.tgHandle}
             legalEntity={site.legalEntity}
+            cartHref={withBase('/test/cart/')}
             assets={{
               hero: withBase('/assets/hero-desktop.jpg'),
               lashes: withBase('/assets/macro-lashes.jpg'),
               hair: withBase('/assets/slavic-hair.jpg'),
+              park: withBase('/assets/park-krasnodar.jpg'),
             }}
           />
         </div>
@@ -141,9 +155,9 @@ const jsonLd = {
 
           <div class="t-craft-list">
             <div class="t-craft-row">
-              <div>
+              <div class="t-stack-sm">
                 <h3>5-зонная карта ресниц и LED-полимеризация</h3>
-                <p style="margin-top: 12px; color: var(--color-ink-muted);">
+                <p class="t-muted">
                   Подбираем изгиб отдельно для внутреннего угла, центра и внешнего края, чтобы взгляд оставался
                   открытым без провисания. LED-клей полимеризуется за секунду, снижая испарения и продлевая носку до
                   5 недель.
@@ -161,9 +175,9 @@ const jsonLd = {
             </div>
 
             <div class="t-craft-row is-reversed">
-              <div>
+              <div class="t-stack-sm">
                 <h3>Славянские волосы Double Drawn — срез и работа раздельно</h3>
-                <p style="margin-top: 12px; color: var(--color-ink-muted);">
+                <p class="t-muted">
                   Вы видите точную массу среза в граммах до начала процедуры. Донорский срез служит 1,5–3 года и
                   переносится на коррекциях; работа мастера фиксируется отдельно от 10 000 ₽.
                 </p>
@@ -182,15 +196,36 @@ const jsonLd = {
         </div>
       </section>
 
+      <!-- REVIEWS & CROSS-PHOTO LIGHTBOX -->
+      <section id="reviews" class="t-section t-section-elevated">
+        <div class="t-container">
+          <div class="t-section-head">
+            <h2>Кейсы, фото работ и обратная связь</h2>
+            <p class="t-section-sub">
+              Нажмите на любой снимок, чтобы листать фотогалерею с полным протоколом процедуры и ответами кабинета.
+            </p>
+          </div>
+          <TestReviewsAndLightbox
+            client:load
+            assets={{
+              hero: withBase('/assets/hero-desktop.jpg'),
+              lashes: withBase('/assets/macro-lashes.jpg'),
+              hair: withBase('/assets/slavic-hair.jpg'),
+              park: withBase('/assets/park-krasnodar.jpg'),
+            }}
+          />
+        </div>
+      </section>
+
       <!-- HTML SPEC TABLE + HONEST FIT -->
-      <section id="specs" class="t-section t-section-elevated">
-        <div class="t-container" style="display: grid; gap: 36px;">
+      <section id="specs" class="t-section">
+        <div class="t-container t-stack-lg">
           <div class="t-section-head" style="margin-bottom: 0;">
             <h2>Стандарты кабинета и честные границы</h2>
             <p class="t-section-sub">Все параметры — в открытом HTML-тексте, без мелкого шрифта.</p>
           </div>
 
-          <div style="overflow-x: auto;">
+          <div class="t-table-wrap">
             <table class="t-spec-table t-tabular">
               <thead>
                 <tr>
@@ -252,9 +287,9 @@ const jsonLd = {
 
     <footer class="t-footer">
       <div class="t-container t-footer-grid">
-        <div>
-          <div class="t-brand-name" style="margin-bottom: 10px;">{site.studioName}</div>
-          <p style="color: var(--color-ink-on-dark-muted); font-size: var(--type-meta);">
+        <div class="t-stack-sm">
+          <div class="t-brand-name">{site.studioName}</div>
+          <p class="t-meta" style="color: var(--color-ink-on-dark-muted);">
             {site.streetAddress} ({site.metroOrLandmark}). {site.workingHours}.
           </p>
         </div>
@@ -264,6 +299,7 @@ const jsonLd = {
         </div>
         <div>
           <a href={withBase('/')}>Вернуться на основную версию (/)</a><br />
+          <a href={withBase('/test/cart/')}>Лист записи (/test/cart/)</a><br />
           <a href={withBase('/sobytiya-krasnodar/')}>События Краснодара</a>
         </div>
       </div>

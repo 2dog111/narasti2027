@@ -1,0 +1,49 @@
+---
+import '@/styles/test-design.css';
+import { site, withBase } from '@/data/site';
+import TestCartFallback from '@/components/test/TestCartFallback';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лист записи · {site.studioName} (/test/cart)</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="t-header">
+      <div class="t-container t-header-inner">
+        <a href={withBase('/test/')} class="t-brand">
+          <span class="t-brand-name">{site.studioName}</span>
+          <span class="t-brand-tag">Лист записи · Fallback</span>
+        </a>
+        <a href={withBase('/test/')} class="t-btn t-btn-ghost">← Назад на витрину</a>
+      </div>
+    </header>
+
+    <main class="t-section">
+      <div class="t-container t-stack-lg">
+        <div>
+          <p class="t-eyebrow">Синхронизированный лист записи</p>
+          <h1>Ваш визит в {site.studioName}</h1>
+        </div>
+        <TestCartFallback
+          client:load
+          studioName={site.studioName}
+          workingHours={site.workingHours}
+          tgHandle={site.tgHandle}
+          legalEntity={site.legalEntity}
+          testHomeHref={withBase('/test/')}
+        />
+      </div>
+    </main>
+  </body>
+</html>
