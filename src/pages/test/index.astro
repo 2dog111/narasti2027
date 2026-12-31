@@ -1,0 +1,272 @@
+---
+import '@/styles/test-design.css';
+import { site, withBase } from '@/data/site';
+import TestStorefrontApp from '@/components/test/TestStorefrontApp';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: `${site.studioName} — Тестовая версия витрины`,
+  url: `${site.domain}/test/`,
+  telephone: site.phone,
+  priceRange: '₽₽₽',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.streetAddress,
+    addressLocality: site.cityNom,
+    addressCountry: 'RU',
+  },
+};
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{site.studioName} — Тестовая версия дизайна (/test)</title>
+    <meta
+      name="description"
+      content={`Тестовая версия витрины ${site.studioName} (${site.cityNom}): Quiet Luxury & Material Craft + Apple HIG.`}
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="t-announcement">
+      {site.cityNom} · {site.streetAddress} · {site.workingHours} · Открытая смета до начала работы
+    </div>
+
+    <header class="t-header">
+      <div class="t-container t-header-inner">
+        <a href={withBase('/test/')} class="t-brand">
+          <span class="t-brand-name">{site.studioName}</span>
+          <span class="t-brand-tag">Тестовый дизайн · Краснодар</span>
+        </a>
+
+        <nav class="t-nav" aria-label="Основная навигация">
+          <a href="#catalog" aria-current="page">Услуги</a>
+          <a href="#craft">Технология</a>
+          <a href="#specs">Смета и СанПиН</a>
+          <a href={withBase('/sobytiya-krasnodar/')}>События Краснодара</a>
+          <a href={withBase('/')}>Основная версия</a>
+        </nav>
+
+        <button
+          type="button"
+          class="t-btn t-btn-primary"
+          onclick="window.dispatchEvent(new CustomEvent('open-test-drawer'))"
+        >
+          Лист записи<span id="test-drawer-count" class="t-tabular"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO: Asymmetric Editorial Split -->
+      <section class="t-hero">
+        <div class="t-container t-hero-grid">
+          <div>
+            <p class="t-eyebrow">Частный кабинет наращивания · {site.cityNom}</p>
+            <h1>Наращивание ногтей, ресниц и славянских волос с открытой сметой до начала работы.</h1>
+            <p class="t-hero-lead">
+              Тонкие ногти на верхние формы за 1,5 часа, ресницы по 5-зонной карте (включая LED) и славянские волосы
+              Double Drawn с раздельной ценой за срез и работу мастера. Тихий кабинет в центре без конвейера.
+            </p>
+            <div class="t-hero-actions">
+              <a href="#catalog" class="t-btn t-btn-primary">Выбрать процедуру и смету</a>
+              <a href="#specs" class="t-link-quiet">Проверить стандарты СанПиН ↓</a>
+            </div>
+            <div class="t-proof-line">
+              <span>Сухожар ГП-10 при вас</span>
+              <span>Гарантия 7 дней на ногти и ресницы</span>
+              <span>{site.ratingScore}</span>
+            </div>
+          </div>
+
+          <figure class="t-hero-figure">
+            <img
+              src={withBase('/assets/hero-desktop.jpg')}
+              alt={`Результат наращивания ресниц и славянских волос в ${site.studioName}`}
+              width="1600"
+              height="1200"
+              fetchpriority="high"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- FOCUSED-SKU CATALOG WITH EXPOSED VARIANT TILES -->
+      <section id="catalog" class="t-section t-section-elevated">
+        <div class="t-container">
+          <div class="t-section-head">
+            <h2>Четыре ключевых направления</h2>
+            <p class="t-section-sub">
+              Выберите длину, объём или формат — цена и стоимость недели носки пересчитываются сразу, без скрытых
+              доплат на месте.
+            </p>
+          </div>
+
+          <TestStorefrontApp
+            client:load
+            studioName={site.studioName}
+            workingHours={site.workingHours}
+            tgHandle={site.tgHandle}
+            legalEntity={site.legalEntity}
+            assets={{
+              hero: withBase('/assets/hero-desktop.jpg'),
+              lashes: withBase('/assets/macro-lashes.jpg'),
+              hair: withBase('/assets/slavic-hair.jpg'),
+            }}
+          />
+        </div>
+      </section>
+
+      <!-- EDITORIAL CRAFT BLOCKS (ZERO HORIZONTAL TABS) -->
+      <section id="craft" class="t-section">
+        <div class="t-container">
+          <div class="t-section-head">
+            <h2>Как устроен результат вблизи</h2>
+            <p class="t-section-sub">
+              Никаких скрытых вкладок: каждая технология разобрана по физическим параметрам носки и безопасности.
+            </p>
+          </div>
+
+          <div class="t-craft-list">
+            <div class="t-craft-row">
+              <div>
+                <h3>5-зонная карта ресниц и LED-полимеризация</h3>
+                <p style="margin-top: 12px; color: var(--color-ink-muted);">
+                  Подбираем изгиб отдельно для внутреннего угла, центра и внешнего края, чтобы взгляд оставался
+                  открытым без провисания. LED-клей полимеризуется за секунду, снижая испарения и продлевая носку до
+                  5 недель.
+                </p>
+              </div>
+              <figure class="t-craft-figure">
+                <img
+                  src={withBase('/assets/macro-lashes.jpg')}
+                  alt="Макро-снимок архитектуры наращённых ресниц"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+
+            <div class="t-craft-row is-reversed">
+              <div>
+                <h3>Славянские волосы Double Drawn — срез и работа раздельно</h3>
+                <p style="margin-top: 12px; color: var(--color-ink-muted);">
+                  Вы видите точную массу среза в граммах до начала процедуры. Донорский срез служит 1,5–3 года и
+                  переносится на коррекциях; работа мастера фиксируется отдельно от 10 000 ₽.
+                </p>
+              </div>
+              <figure class="t-craft-figure">
+                <img
+                  src={withBase('/assets/slavic-hair.jpg')}
+                  alt="Славянский срез Double Drawn перед капсуляцией"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HTML SPEC TABLE + HONEST FIT -->
+      <section id="specs" class="t-section t-section-elevated">
+        <div class="t-container" style="display: grid; gap: 36px;">
+          <div class="t-section-head" style="margin-bottom: 0;">
+            <h2>Стандарты кабинета и честные границы</h2>
+            <p class="t-section-sub">Все параметры — в открытом HTML-тексте, без мелкого шрифта.</p>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="t-spec-table t-tabular">
+              <thead>
+                <tr>
+                  <th>Параметр</th>
+                  <th>Ногти (верхние формы)</th>
+                  <th>Ресницы (5 зон / LED)</th>
+                  <th>Волосы (Double Drawn)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Средняя носка</td>
+                  <td>3–4 недели</td>
+                  <td>4–5 недель</td>
+                  <td>2–3 мес до коррекции</td>
+                </tr>
+                <tr>
+                  <td>Время в кабинете</td>
+                  <td>1,5–2 часа</td>
+                  <td>1,5–2 часа</td>
+                  <td>2–3 часа</td>
+                </tr>
+                <tr>
+                  <td>Стерилизация</td>
+                  <td>УЗ-мойка + сухожар ГП-10</td>
+                  <td>Одноразовые расходники</td>
+                  <td>Дезинфекция + ГП-10</td>
+                </tr>
+                <tr>
+                  <td>Гарантия</td>
+                  <td>7 дней бесплатно</td>
+                  <td>7 дней бесплатно</td>
+                  <td>Подбор среза до старта</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="t-fit-grid">
+            <div class="t-fit-card">
+              <h3>Кому подойдёт наш кабинет</h3>
+              <ul>
+                <li>Тем, кто ценит тишину, пунктуальность и точный расчёт сметы до начала работы.</li>
+                <li>Если важна естественная архитектура без «тяжёлых» ногтей и кукольного эффекта.</li>
+                <li>Если нужен формат 4 руки, чтобы закрыть ногти и ресницы за 2 часа.</li>
+              </ul>
+            </div>
+            <div class="t-fit-card">
+              <h3>Кому мы не подойдём</h3>
+              <ul>
+                <li>Если нужен поток «за 40 минут подешевле» без соблюдения циклов стерилизации.</li>
+                <li>Если требуется наращивание на сильно повреждённую пластину без предварительного восстановления.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="t-footer">
+      <div class="t-container t-footer-grid">
+        <div>
+          <div class="t-brand-name" style="margin-bottom: 10px;">{site.studioName}</div>
+          <p style="color: var(--color-ink-on-dark-muted); font-size: var(--type-meta);">
+            {site.streetAddress} ({site.metroOrLandmark}). {site.workingHours}.
+          </p>
+        </div>
+        <div>
+          <a href={site.phoneHref}>{site.phone}</a><br />
+          <a href={`https://t.me/${site.tgHandle}`} target="_blank" rel="noopener noreferrer">Telegram-консьерж</a>
+        </div>
+        <div>
+          <a href={withBase('/')}>Вернуться на основную версию (/)</a><br />
+          <a href={withBase('/sobytiya-krasnodar/')}>События Краснодара</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
